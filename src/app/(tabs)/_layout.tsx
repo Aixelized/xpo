@@ -72,6 +72,9 @@ export default function TabLayout() {
         name="ComponentsProps"
         options={{ href: null, tabBarStyle: { display: 'none' }, headerShown: false }}
       />
+      <Tabs.Screen name="tasks" options={{ href: null, headerShown: false }} 
+      />
     </Tabs>
+    
   );
 }

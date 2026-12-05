@@ -43,6 +43,8 @@ export default function Index() {
       <View style={styles.grid}>
         <IconButton href="/ComponentsProps" label="Props" icon="cloud-upload-outline" />
         <IconButton href="/about" label="Profile" icon="person-circle-outline" />
+        <IconButton href="/tasks" label="Tasks" icon="checkbox-outline" />
+        
       </View>
     </View>
   );
