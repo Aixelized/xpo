@@ -1,5 +1,7 @@
 import { Stack } from 'expo-router';
 import { AuthProvider, useAuth } from '../context/AuthContext';
+import { Provider } from 'react-redux';
+import { store } from '../store';
 
 function RootLayoutNav() {
   const { isLoggedIn } = useAuth();
@@ -20,9 +22,11 @@ function RootLayoutNav() {
 
 export default function RootLayout() {
   return (
-    <AuthProvider>
-      <RootLayoutNav />
-    </AuthProvider>
+    <Provider store={store}>
+      <AuthProvider>
+        <RootLayoutNav />
+      </AuthProvider>
+    </Provider>
   );
 }
 

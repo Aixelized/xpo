@@ -1,33 +1,52 @@
-import { supabase } from '../lib/supabase';
+import { supabaseApi } from '../lib/axios';
 
 export const getTasks = async () => {
-  const { data, error } = await supabase
-    .from('tasks')
-    .select('*')
-    .order('created_at', { ascending: false });
-  if (error) throw error;
+  const { data } = await supabaseApi.get('/tasks', {
+    params: { select: '*', order: 'created_at.desc' },
+  });
   return data;
 };
 
 export const addTask = async (title) => {
-  const { data, error } = await supabase
-    .from('tasks')
-    .insert([{ title }])
-    .select()
-    .single();
-  if (error) throw error;
-  return data;
+  const { data } = await supabaseApi.post(
+    '/tasks',
+    { title },
+    { headers: { Prefer: 'return=representation' } }
+  );
+  const createdTask = data[0];
+  if (!createdTask) {
+    throw new Error('Supabase did not return the created task.');
+  }
+  return createdTask;
+};
+
+export const updateTask = async (id, updates) => {
+  const { data } = await supabaseApi.patch(
+    '/tasks',
+    updates,
+    {
+      params: { id: `eq.${id}` },
+      headers: { Prefer: 'return=representation' },
+    }
+  );
+  const updatedTask = data[0];
+  if (!updatedTask) {
+    throw new Error('Task was not updated; it may no longer exist or access was denied.');
+  }
+  return updatedTask;
 };
 
 export const toggleTask = async (id, is_done) => {
-  const { error } = await supabase
-    .from('tasks')
-    .update({ is_done })
-    .eq('id', id);
-  if (error) throw error;
+  return updateTask(id, { is_done });
 };
 
 export const deleteTask = async (id) => {
-  const { error } = await supabase.from('tasks').delete().eq('id', id);
-  if (error) throw error;
+  const { data } = await supabaseApi.delete('/tasks', {
+    params: { id: `eq.${id}` },
+    headers: { Prefer: 'return=representation' },
+  });
+  if (!data[0]) {
+    throw new Error('Task was not deleted; it may no longer exist or access was denied.');
+  }
+  return data[0];
 };

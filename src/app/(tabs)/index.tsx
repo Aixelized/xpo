@@ -1,5 +1,5 @@
 import { Text, View, StyleSheet, Pressable } from 'react-native';
-import { Link } from 'expo-router';
+import { Link, type Href } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 
 function IconButton({
@@ -7,7 +7,7 @@ function IconButton({
   label,
   icon,
 }: {
-  href: string;
+  href: Href;
   label: string;
   icon: keyof typeof Ionicons.glyphMap;
 }) {
@@ -30,7 +30,7 @@ export default function Index() {
       {/* Header */}
       <View style={styles.header}>
         <Text style={styles.title}>Hello, Aixel!</Text>
-        <Text style={styles.subtitle}>Let's make your memories last.</Text>
+        <Text style={styles.subtitle}>Let&apos;s make your memories last.</Text>
         <View style={styles.underline} />
       </View>
 
